@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSIDIAN MAISON — Haute Joaillerie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ================================================================
+       DESIGN TOKENS
+    ================================================================ */
+    :root {
+      --bg:         #080808;
+      --bg-card:    #0d0d0b;
+      --bg-card-2:  #111110;
+      --bg-raised:  #1A1A18;
+      --bg-panel:   #0b0b09;
+      --text:       #EEECEA;
+      --text-sub:   #7a7a76;
+      --text-dim:   #2e2e2a;
+      --gold:       #C8A84B;
+      --gold-glow:  rgba(200,168,75,0.15);
+      --gold-line:  rgba(200,168,75,0.28);
+      --rule:       rgba(255,255,255,0.05);
+      --rule-light: rgba(255,255,255,0.09);
+      --serif:      'Cormorant Garamond', Georgia, serif;
+      --sans:       'DM Sans', 'Helvetica Neue', sans-serif;
+      --ease:       cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.no-scroll { overflow: hidden; }
+    img, svg { display: block; }
+    button { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-line); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* ================================================================
+       SITE BACKGROUND
+    ================================================================ */
+    #site-bg-container {
+      position: fixed; inset: 0; height: 100vh; width: 100%;
+      z-index: -2; overflow: hidden; opacity: 0;
+    }
+    #site-bg-img {
+      width: 100%; height: 100%; object-fit: cover;
+      background-image: url('https://adler.ch/wp-content/uploads/2025/10/Berceuse_Index.webp');
+      background-position: center;
+      filter: brightness(0.45);
+    }
+    .bg-vignette {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at center, transparent 0%, rgba(8,8,8,0.5) 55%, #080808 100%);
+    }
+
+    /* ================================================================
+       NAVIGATION
+    ================================================================ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2.25rem 4rem;
+      transition: padding 0.5s var(--ease), background 0.5s, border 0.5s;
+    }
+    #nav.scrolled {
+      padding: 1.25rem 4rem;
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 1rem; font-weight: 400;
+      letter-spacing: 0.5em; text-transform: uppercase; color: var(--text);
+      background: none; border: none;
+    }
+    .nav-links { display: flex; gap: 2.75rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.58rem; font-weight: 300; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--text-sub);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-btn {
+      font-size: 0.55rem; font-weight: 300; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold);
+      background: none; border: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--gold-line);
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .nav-btn:hover { color: #e2c670; border-color: var(--gold); }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    #hero {
+      height: 100vh; display: flex; align-items: center;
+      justify-content: center; text-align: center; position: relative;
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 760px; padding: 0 2rem;
+    }
+    .hero-kicker {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.25rem; margin-bottom: 2rem;
+    }
+    .hero-kicker-line {
+      display: block; width: 36px; height: 1px; background: var(--gold-line);
+    }
+    .hero-eyebrow {
+      font-size: 0.55rem; font-weight: 300;
+      letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(3.2rem, 8vw, 6rem);
+      line-height: 0.97; letter-spacing: 0.02em;
+      margin-bottom: 1.75rem;
+    }
+    .hero-title em { font-style: italic; opacity: 0.42; }
+    .hero-tagline {
+      font-size: 0.68rem; font-weight: 200; letter-spacing: 0.14em;
+      color: var(--text-sub); margin-bottom: 3rem; line-height: 2;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 1.25rem;
+      font-size: 0.55rem; font-weight: 300; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--text);
+      background: none; border: none; padding: 0;
+      transition: color 0.3s;
+    }
+    .hero-cta:hover { color: var(--gold); }
+    .hero-cta:hover .cta-line { width: 48px; background: var(--gold); }
+    .cta-line {
+      display: block; width: 36px; height: 1px; background: var(--rule-light);
+      transition: width 0.4s var(--ease), background 0.4s;
+    }
+
+    /* ================================================================
+       CATALOG SECTION
+    ================================================================ */
+    #catalog { padding: 9rem 0 6rem; }
+    .catalog-header {
+      text-align: center; padding: 0 2rem; margin-bottom: 5rem;
+    }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 1rem;
+      font-size: 0.52rem; font-weight: 300; letter-spacing: 0.48em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: ''; display: block; width: 22px; height: 1px; background: var(--gold-line);
+    }
+    .section-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+      letter-spacing: 0.03em; line-height: 1.05;
+      color: var(--text); margin-bottom: 1.1rem;
+    }
+    .section-sub {
+      font-size: 0.7rem; font-weight: 200; letter-spacing: 0.1em;
+      color: var(--text-sub); max-width: 44ch; margin: 0 auto; line-height: 2;
+    }
+
+    /* ── Grid ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      grid-template-rows: 560px 420px;
+      gap: 1px;
+      background: var(--rule);
+    }
+    .product-card:nth-child(1) { grid-column: 1 / 10; }
+    .product-card:nth-child(2) { grid-column: 10 / 16; }
+    .product-card:nth-child(3) { grid-column: 1 / 6; }
+    .product-card:nth-child(4) { grid-column: 6 / 11; }
+    .product-card:nth-child(5) { grid-column: 11 / 16; }
+
+    /* ── Card ── */
+    .product-card {
+      position: relative; overflow: hidden;
+      background: var(--bg-card); cursor: pointer;
+      display: flex; flex-direction: column;
+    }
+    .card-visual {
+      flex: 1; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-visual-bg {
+      position: absolute; inset: 0;
+      transition: transform 1.4s var(--ease), opacity 0.6s;
+    }
+    .product-card:hover .card-visual-bg {
+      transform: scale(1.04);
+      opacity: 0.8;
+    }
+    /* Card ambient backgrounds */
+    .v-nocturne   { background: radial-gradient(ellipse 65% 55% at 50% 45%, #18130e 0%, #090806 55%, #060505 100%); }
+    .v-soleil     { background: radial-gradient(ellipse 55% 55% at 55% 50%, #1c1808 0%, #0b0904 55%, #060604 100%); }
+    .v-eternite   { background: radial-gradient(ellipse 75% 45% at 50% 55%, #111116 0%, #07070e 55%, #050507 100%); }
+    .v-abyssal    { background: radial-gradient(ellipse 55% 60% at 48% 45%, #0a0e16 0%, #05070f 55%, #040507 100%); }
+    .v-lumina     { background: radial-gradient(ellipse 60% 55% at 50% 50%, #141412 0%, #080807 55%, #060605 100%); }
+
+    .jewel-wrap {
+      position: relative; z-index: 2;
+      transition: transform 1.2s var(--ease), filter 0.8s;
+      filter: drop-shadow(0 10px 40px rgba(0,0,0,0.7));
+    }
+    .jewel-wrap img {
+      width: 220px; height: 290px; object-fit: cover;
+      border-radius: 1px;
+    }
+    .product-card:nth-child(1) .jewel-wrap img { width: 260px; height: 340px; }
+    .product-card:hover .jewel-wrap {
+      transform: scale(1.03) translateY(-6px);
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.8)) drop-shadow(0 0 50px rgba(200,168,75,0.15));
+    }
+
+    /* Card meta top-left */
+    .card-meta-top {
+      position: absolute; top: 1.75rem; left: 2rem; z-index: 4;
+      display: flex; align-items: center; gap: 0.65rem;
+    }
+    .card-num {
+      font-family: var(--serif); font-size: 0.72rem; font-weight: 300;
+      color: var(--text-dim); letter-spacing: 0.08em;
+      transition: color 0.4s;
+    }
+    .product-card:hover .card-num { color: var(--gold); }
+    .card-cat-tag {
+      font-size: 0.48rem; font-weight: 300; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--text-dim);
+      border: 1px solid var(--text-dim);
+      padding: 0.2rem 0.55rem;
+      transition: color 0.4s, border-color 0.4s;
+    }
+    .product-card:hover .card-cat-tag { color: var(--gold); border-color: var(--gold-line); }
+
+    /* Hover reveal overlay */
+    .card-hover-reveal {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      padding: 2.5rem 2rem 1.5rem;
+      background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, transparent 100%);
+      display: flex; align-items: center; gap: 0.75rem;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .product-card:hover .card-hover-reveal { opacity: 1; transform: translateY(0); }
+    .hover-reveal-text {
+      font-size: 0.52rem; font-weight: 300; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hover-reveal-line {
+      flex: 1; height: 1px; background: var(--gold-line);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.6s var(--ease) 0.15s;
+    }
+    .product-card:hover .hover-reveal-line { transform: scaleX(1); }
+
+    /* Card info footer */
+    .card-info {
+      padding: 1.4rem 2rem 1.6rem;
+      background: var(--bg-card);
+      border-top: 1px solid var(--rule);
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem;
+      transition: background 0.4s;
+      flex-shrink: 0;
+    }
+    .product-card:hover .card-info { background: var(--bg-card-2); }
+    .card-name {
+      font-family: var(--serif); font-weight: 400;
+      font-size: 1.15rem; letter-spacing: 0.1em; color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .card-material {
+      font-size: 0.55rem; font-weight: 200;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-sub);
+    }
+    .card-price {
+      font-family: var(--serif); font-size: 0.88rem; font-weight: 300;
+      color: var(--gold); white-space: nowrap; letter-spacing: 0.03em;
+      opacity: 0; transform: translateY(5px);
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+    .product-card:hover .card-price { opacity: 1; transform: translateY(0); }
+
+    /* Left accent line */
+    .product-card::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; width: 2px; height: 0;
+      background: var(--gold);
+      transition: height 0.8s var(--ease);
+      z-index: 5;
+    }
+    .product-card:hover::before { height: 100%; }
+
+    /* ================================================================
+       PRODUCT DETAIL OVERLAY
+    ================================================================ */
+    #detail-view {
+      position: fixed; inset: 0; z-index: 550;
+      background: var(--bg);
+      overflow-y: scroll; overflow-x: hidden;
+      display: none; opacity: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    #detail-view.visible { display: block; }
+
+    .detail-inner {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      min-height: 100vh;
+    }
+
+    /* Left: sticky visual */
+    .detail-visual {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .detail-visual-bg { position: absolute; inset: 0; }
+    .detail-jewel-wrap {
+      position: relative; z-index: 2;
+      filter: drop-shadow(0 0 80px rgba(200,168,75,0.12));
+    }
+    .detail-jewel-wrap img {
+      width: 55%;
+      max-width: 420px;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,0.9));
+    }
+
+    /* Right: text */
+    .detail-text {
+      padding: 8rem 5rem 6rem 5rem;
+      background: var(--bg);
+    }
+    .detail-back {
+      position: fixed; top: 2rem; left: 4rem; z-index: 560;
+      font-size: 0.55rem; font-weight: 300; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--text-sub);
+      background: none; border: none;
+      display: flex; align-items: center; gap: 0.75rem;
+      transition: color 0.3s;
+    }
+    .detail-back:hover { color: var(--text); }
+
+    .detail-cat {
+      font-size: 0.5rem; font-weight: 300;
+      letter-spacing: 0.48em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1rem;
+    }
+    .detail-cat::after { content: ''; flex: 0 0 28px; height: 1px; background: var(--gold-line); }
+    .detail-name {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 0.95; letter-spacing: 0.04em;
+      color: var(--text); margin-bottom: 0.5rem;
+    }
+    .detail-subtitle {
+      font-family: var(--serif); font-style: italic; font-weight: 300;
+      font-size: 1.05rem; color: var(--text-sub); margin-bottom: 2rem;
+    }
+    .detail-price {
+      font-family: var(--serif); font-size: 1.2rem; font-weight: 300;
+      letter-spacing: 0.05em; color: var(--text); margin-bottom: 2rem;
+    }
+
+    /* Feature badges */
+    .detail-badges {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+    }
+    .feat-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
+      border: 1px solid var(--rule-light);
+      font-size: 0.5rem; font-weight: 300;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-sub);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .feat-badge:hover { border-color: var(--gold-line); color: var(--gold); }
+    .feat-badge svg { width: 11px; height: 11px; color: var(--gold); flex-shrink: 0; }
+
+    .detail-divider { height: 1px; background: var(--rule); margin-bottom: 2rem; }
+    .detail-desc {
+      font-size: 0.8rem; font-weight: 200; line-height: 2.1;
+      color: var(--text-sub); margin-bottom: 2.5rem; max-width: 50ch;
+    }
+
+    /* Accordion */
+    .detail-accordion { margin-bottom: 3rem; }
+    .acc-item {
+      border-bottom: 1px solid var(--rule);
+    }
+    .acc-trigger {
+      width: 100%; background: none; border: none; color: inherit;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.05rem 0; cursor: pointer;
+      transition: color 0.3s;
+    }
+    .acc-trigger:hover { color: var(--text); }
+    .acc-trigger-left {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .acc-title {
+      font-size: 0.58rem; font-weight: 300;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-sub);
+      transition: color 0.3s;
+    }
+    .acc-item.open .acc-title { color: var(--text); }
+    .acc-preview {
+      font-family: var(--serif); font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+    .acc-chevron {
+      width: 11px; height: 6px; flex-shrink: 0;
+      color: var(--text-dim);
+      transition: transform 0.45s var(--ease), color 0.3s;
+    }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); color: var(--gold); }
+
+    .acc-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.55s var(--ease);
+    }
+    .acc-item.open .acc-body { max-height: 320px; }
+    .acc-body-inner { padding-bottom: 0.75rem; }
+    .acc-row {
+      display: flex; justify-content: space-between;
+      padding: 0.55rem 0;
+    }
+    .acc-key {
+      font-size: 0.55rem; font-weight: 300;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim);
+    }
+    .acc-val {
+      font-family: var(--serif); font-size: 0.88rem;
+      font-weight: 300; color: var(--text-sub);
+    }
+
+    .detail-inquire {
+      display: inline-flex; align-items: center; gap: 1.5rem;
+      font-family: var(--sans); font-size: 0.58rem; font-weight: 300;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: #080808; background: var(--gold); border: none;
+      padding: 1.1rem 2.75rem;
+      transition: opacity 0.35s;
+    }
+    .detail-inquire:hover { opacity: 0.84; }
+    .detail-care {
+      margin-top: 1.5rem; font-size: 0.6rem; font-weight: 200;
+      letter-spacing: 0.07em; color: var(--text-dim); line-height: 1.8;
+    }
+
+    /* ================================================================
+       FORM — SLIDE-IN PANEL
+    ================================================================ */
+    #form-backdrop {
+      position: fixed; inset: 0; z-index: 590;
+      background: transparent; pointer-events: none;
+      transition: background 0.5s;
+    }
+    #form-backdrop.visible {
+      background: rgba(0,0,0,0.6);
+      pointer-events: all;
+    }
+
+    #form-panel {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 500px; max-width: 100%; z-index: 600;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--rule);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.65s var(--ease);
+      overflow: hidden;
+    }
+    #form-panel.visible { transform: translateX(0); }
+
+    /* Panel header */
+    .panel-header {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 2rem 2.5rem 1.75rem;
+      border-bottom: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+    .panel-logo {
+      font-family: var(--serif); font-size: 0.88rem;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--text-sub);
+    }
+    .panel-close {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.52rem; font-weight: 300;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-dim); background: none; border: none;
+      transition: color 0.3s;
+    }
+    .panel-close:hover { color: var(--text); }
+    .panel-close svg { width: 12px; height: 12px; }
+
+    /* Step dots progress */
+    .panel-progress {
+      display: flex; align-items: center; gap: 0.45rem;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+    .pdot {
+      height: 4px; border-radius: 2px;
+      background: var(--text-dim);
+      transition: width 0.5s var(--ease), background 0.5s;
+      width: 18px;
+    }
+    .pdot.active { background: var(--gold); width: 30px; }
+    .pdot.done { background: var(--gold-line); }
+    .panel-step-label {
+      margin-left: auto;
+      font-size: 0.52rem; font-weight: 200;
+      letter-spacing: 0.2em; color: var(--text-dim);
+    }
+
+    /* Product reference bar */
+    .panel-product-ref {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+    .panel-ref-name {
+      font-family: var(--serif); font-size: 0.9rem;
+      color: var(--text-sub); letter-spacing: 0.06em;
+    }
+    .panel-ref-dot {
+      width: 3px; height: 3px;
+      background: var(--gold); border-radius: 50%; flex-shrink: 0;
+    }
+    .panel-ref-cat {
+      font-size: 0.5rem; font-weight: 200;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-dim);
+    }
+
+    /* Steps container */
+    .panel-steps {
+      flex: 1;
+      position: relative; overflow: hidden;
+      padding: 0 2.5rem;
+    }
+    .panel-step {
+      position: absolute;
+      top: 0; left: 2.5rem; right: 2.5rem;
+      padding-top: 2.5rem;
+      opacity: 0; pointer-events: none;
+      transform: translateX(30px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .panel-step.active {
+      opacity: 1; pointer-events: all;
+      transform: translateX(0);
+    }
+    .panel-step.exit {
+      opacity: 0; pointer-events: none;
+      transform: translateX(-30px);
+    }
+
+    .step-question {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      line-height: 1.08; letter-spacing: 0.02em;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .step-question em { font-style: italic; color: var(--text-sub); }
+    .step-hint {
+      font-size: 0.62rem; font-weight: 200;
+      letter-spacing: 0.1em; color: var(--text-dim);
+      margin-bottom: 2.25rem; line-height: 1.8;
+    }
+    .step-fields { display: flex; flex-direction: column; gap: 1.75rem; margin-bottom: 2.25rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .field-wrap { position: relative; }
+    .field-label {
+      display: block; font-size: 0.55rem; font-weight: 300;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.7rem;
+    }
+    .field-input {
+      width: 100%; background: transparent;
+      border: none; outline: none;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 0.85rem 0; font-family: var(--sans);
+      font-size: 0.95rem; font-weight: 300;
+      color: var(--text); letter-spacing: 0.03em;
+      transition: border-color 0.35s;
+    }
+    .field-input::placeholder { color: rgba(255,255,255,0.22); font-size: 0.88rem; }
+    .field-input:focus { border-color: var(--gold); }
+    .field-input:focus + .focus-line { transform: scaleX(1); }
+    textarea.field-input { resize: none; height: 72px; line-height: 1.7; }
+    .focus-line {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+
+    .step-next-btn {
+      display: inline-flex; align-items: center; gap: 1rem;
+      font-size: 0.55rem; font-weight: 300; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--text);
+      background: none; border: none; padding: 0;
+      transition: color 0.3s;
+    }
+    .step-next-btn:hover { color: var(--gold); }
+    .step-next-btn:hover .btn-arrow-line { width: 40px; background: var(--gold); }
+    .btn-arrow-line {
+      display: block; width: 28px; height: 1px; background: var(--rule-light);
+      transition: width 0.4s var(--ease), background 0.4s;
+    }
+
+    /* Summary card */
+    .sum-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--rule);
+      padding: 1.6rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .sum-product-name {
+      font-family: var(--serif); font-size: 1.15rem;
+      letter-spacing: 0.07em; color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .sum-product-sub {
+      font-size: 0.52rem; font-weight: 200;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .sum-divider { height: 1px; background: var(--rule); margin: 1.1rem 0; }
+    .sum-row {
+      display: flex; justify-content: space-between;
+      gap: 1rem; padding: 0.35rem 0;
+    }
+    .sum-key {
+      font-size: 0.5rem; font-weight: 300;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .sum-val {
+      font-family: var(--serif); font-size: 0.85rem;
+      color: var(--text-sub); text-align: right;
+    }
+    .step-submit-btn {
+      display: inline-flex; align-items: center; gap: 1.25rem;
+      font-size: 0.58rem; font-weight: 300; letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #080808; background: var(--gold); border: none;
+      padding: 1.05rem 2.25rem; transition: opacity 0.35s;
+    }
+    .step-submit-btn:hover { opacity: 0.83; }
+
+    /* Panel footer */
+    .panel-footer {
+      padding: 1.25rem 2.5rem;
+      border-top: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+    .panel-footer p {
+      font-size: 0.5rem; font-weight: 200;
+      letter-spacing: 0.12em; color: var(--text-dim); line-height: 1.7;
+    }
+
+    /* Success state */
+    #panel-success {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 3rem 2.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.6s;
+      text-align: center;
+    }
+    #panel-success.visible { opacity: 1; pointer-events: all; }
+    .success-ring {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 2rem;
+    }
+    .success-ring svg { width: 20px; height: 20px; stroke: var(--gold); }
+    .success-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: 2rem; letter-spacing: 0.04em;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .success-sub {
+      font-size: 0.68rem; font-weight: 200;
+      letter-spacing: 0.08em; color: var(--text-sub);
+      line-height: 1.9; max-width: 32ch; margin: 0 auto;
+    }
+    .success-note {
+      margin-top: 1.5rem; font-size: 0.55rem; font-weight: 200;
+      letter-spacing: 0.15em; color: var(--gold);
+    }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 4rem 4rem 3rem;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 2rem;
+    }
+    .footer-left {
+      font-size: 0.52rem; font-weight: 200;
+      letter-spacing: 0.16em; color: var(--text-dim); line-height: 1.9;
+    }
+    .footer-logo {
+      font-family: var(--serif); font-weight: 300;
+      font-size: 0.9rem; letter-spacing: 0.45em;
+      text-transform: uppercase; text-align: center; color: var(--text-sub);
+    }
+    .footer-right {
+      display: flex; justify-content: flex-end; gap: 2rem;
+    }
+    .footer-right a {
+      font-size: 0.52rem; font-weight: 200;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-dim); transition: color 0.3s;
+    }
+    .footer-right a:hover { color: var(--text-sub); }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .product-card:nth-child(1) { grid-column: 1 / 2; }
+      .product-card:nth-child(2) { grid-column: 2 / 3; }
+      .product-card:nth-child(3) { grid-column: 1 / 2; }
+      .product-card:nth-child(4) { grid-column: 2 / 3; }
+      .product-card:nth-child(5) { grid-column: 1 / 3; }
+      .product-card { min-height: 380px; }
+    }
+    @media (max-width: 900px) {
+      #nav { padding: 1.5rem 2rem; }
+      #nav.scrolled { padding: 1.1rem 2rem; }
+      .nav-links { display: none; }
+      .detail-inner { grid-template-columns: 1fr; }
+      .detail-visual { position: relative; height: 55vw; min-height: 280px; }
+      .detail-text { padding: 3rem 2.25rem 5rem; }
+      .detail-back { left: 2rem; }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-right { justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-card:nth-child(n) { grid-column: 1; }
+      .hero-title { font-size: 2.6rem; }
+      #form-panel { width: 100%; }
+      .field-row { grid-template-columns: 1fr; }
+      .detail-text { padding: 2.5rem 1.5rem 4rem; }
+    }
+
+    /* ================================================================
+       ANIMATIONS
+    ================================================================ */
+    .reveal { opacity: 0; transform: translateY(24px); }
+
+    @keyframes floatJewel {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(0.6deg); }
+    }
+    .jewel-wrap { animation: floatJewel 7s ease-in-out infinite; }
+    .product-card:hover .jewel-wrap { animation-play-state: paused; }
+
+    @keyframes floatDetailJewel {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .detail-jewel-wrap { animation: floatDetailJewel 8s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div id="site-bg-container">
+    <div id="site-bg-img"></div>
+  </div>
+  <div class="bg-vignette"></div>
+
+  <!-- ================================================================
+       NAVIGATION
+  ================================================================ -->
+  <nav id="nav">
+    <button class="nav-logo" onclick="scrollToTop()">Obsidian Maison</button>
+    <ul class="nav-links">
+      <li><a href="#catalog">Collections</a></li>
+      <li><a href="#">Heritage</a></li>
+      <li><a href="#">Atelier</a></li>
+    </ul>
+    <button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Private Inquiry</button>
+  </nav>
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <span class="hero-kicker-line"></span>
+        <span class="hero-eyebrow">Haute Joaillerie · Paris</span>
+        <span class="hero-kicker-line"></span>
+      </div>
+      <h1 class="hero-title">Born from <em>Darkness.</em><br>Cut from Light.</h1>
+      <p class="hero-tagline">Exceptional stones. Uncompromising craft.<br>Objects made to outlast the century.</p>
+      <button class="hero-cta" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+        <span class="cta-line"></span>
+        Enter Collection
+        <span class="cta-line"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CATALOG
+  ================================================================ -->
+  <section id="catalog">
+    <div class="catalog-header reveal">
+      <div class="section-eyebrow">Current Collection</div>
+      <h2 class="section-title">Objects of<br><em style="font-style:italic;font-family:var(--serif)">Singular Desire</em></h2>
+      <p class="section-sub">Each piece is produced in limited succession — no two stones identical, no setting repeated. The atelier accepts no compromise.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- 01: NOCTURNE -->
+      <article class="product-card" data-product-id="nocturne" onclick="openDetail('nocturne')">
+        <div class="card-visual v-nocturne">
+          <div class="card-visual-bg v-nocturne"></div>
+          <div class="card-meta-top">
+            <span class="card-num">01</span>
+            <span class="card-cat-tag">Ring</span>
+          </div>
+          <div class="jewel-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVmvpSGLfxXwwwkqHo-nviOVBCDkZK0CyZkg&s" alt="Nocturne">
+          </div>
+          <div class="card-hover-reveal">
+            <span class="hover-reveal-text">Discover</span>
+            <div class="hover-reveal-line"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Nocturne</div>
+            <div class="card-material">18k White Gold · 4.2ctw Black Diamonds</div>
+          </div>
+          <div class="card-price">From € 28,500</div>
+        </div>
+      </article>
+
+      <!-- 02: SOLEIL NOIR -->
+      <article class="product-card" data-product-id="soleil-noir" onclick="openDetail('soleil-noir')">
+        <div class="card-visual v-soleil">
+          <div class="card-visual-bg v-soleil"></div>
+          <div class="card-meta-top">
+            <span class="card-num">02</span>
+            <span class="card-cat-tag">Pendant</span>
+          </div>
+          <div class="jewel-wrap">
+            <img src="https://www.vikings.fr/wp-content/uploads/2020/06/Collier-Viking-Soleil-Noir-Elder-Futhark-Runes-en-Argent4.jpg" alt="Soleil Noir">
+          </div>
+          <div class="card-hover-reveal">
+            <span class="hover-reveal-text">Discover</span>
+            <div class="hover-reveal-line"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Soleil Noir</div>
+            <div class="card-material">18k Black Gold · 3.1ct Fancy Yellow</div>
+          </div>
+          <div class="card-price">From € 54,000</div>
+        </div>
+      </article>
+
+      <!-- 03: ÉTERNITÉ -->
+      <article class="product-card" data-product-id="eternite" onclick="openDetail('eternite')">
+        <div class="card-visual v-eternite">
+          <div class="card-visual-bg v-eternite"></div>
+          <div class="card-meta-top">
+            <span class="card-num">03</span>
+            <span class="card-cat-tag">Bracelet</span>
+          </div>
+          <div class="jewel-wrap">
+            <img src="https://www.jewelryspotusa.com/cdn/shop/files/EB3426_20_1.png?v=1753123042" alt="Eternite">
+          </div>
+          <div class="card-hover-reveal">
+            <span class="hover-reveal-text">Discover</span>
+            <div class="hover-reveal-line"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Éternité</div>
+            <div class="card-material">Platinum · 12.4ctw Round Brilliants</div>
+          </div>
+          <div class="card-price">From € 96,000</div>
+        </div>
+      </article>
+
+      <!-- 04: ABYSSAL -->
+      <article class="product-card" data-product-id="abyssal" onclick="openDetail('abyssal')">
+        <div class="card-visual v-abyssal">
+          <div class="card-visual-bg v-abyssal"></div>
+          <div class="card-meta-top">
+            <span class="card-num">04</span>
+            <span class="card-cat-tag">Earrings</span>
+          </div>
+          <div class="jewel-wrap">
+            <img src="https://mollyjewelryus.com/wp-content/uploads/2025/12/Abyssal-Manta-Ray-Organic-Pink-Sapphire-Pendant-Necklace-1.jpg" alt="Abyssal">
+          </div>
+          <div class="card-hover-reveal">
+            <span class="hover-reveal-text">Discover</span>
+            <div class="hover-reveal-line"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Abyssal</div>
+            <div class="card-material">18k Gold · Kashmir Sapphire Drops</div>
+          </div>
+          <div class="card-price">From € 42,000</div>
+        </div>
+      </article>
+
+      <!-- 05: LUMINA -->
+      <article class="product-card" data-product-id="lumina" onclick="openDetail('lumina')">
+        <div class="card-visual v-lumina">
+          <div class="card-visual-bg v-lumina"></div>
+          <div class="card-meta-top">
+            <span class="card-num">05</span>
+            <span class="card-cat-tag">Ring</span>
+          </div>
+          <div class="jewel-wrap">
+            <img src="https://i.etsystatic.com/17055432/r/il/82c162/2997922484/il_fullxfull.2997922484_ebi9.jpg" alt="Lumina">
+          </div>
+          <div class="card-hover-reveal">
+            <span class="hover-reveal-text">Discover</span>
+            <div class="hover-reveal-line"></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Lumina</div>
+            <div class="card-material">Platinum · 3.5ct D/IF Round Brilliant</div>
+          </div>
+          <div class="card-price">From € 148,000</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       PRODUCT DETAIL OVERLAY
+  ================================================================ -->
+  <div id="detail-view">
+    <button class="detail-back" onclick="closeDetail()">
+      <svg width="16" height="8" viewBox="0 0 16 8" fill="none">
+        <line x1="16" y1="4" x2="0" y2="4" stroke="currentColor" stroke-width="1"/>
+        <polyline points="5,0 0,4 5,8" stroke="currentColor" stroke-width="1" fill="none"/>
+      </svg>
+      Back to Collection
+    </button>
+
+    <div class="detail-inner">
+      <!-- Sticky visual -->
+      <div class="detail-visual" id="detail-visual">
+        <div class="detail-visual-bg" id="detail-visual-bg"></div>
+        <div class="detail-jewel-wrap" id="detail-jewel"></div>
+      </div>
+
+      <!-- Text panel -->
+      <div class="detail-text">
+        <div class="detail-cat" id="detail-cat">—</div>
+        <h2 class="detail-name" id="detail-name">—</h2>
+        <p class="detail-subtitle" id="detail-subtitle">—</p>
+        <div class="detail-price" id="detail-price">—</div>
+
+        <div class="detail-badges" id="detail-badges"></div>
+
+        <div class="detail-divider"></div>
+        <p class="detail-desc" id="detail-desc">—</p>
+
+        <div class="detail-accordion" id="detail-accordion"></div>
+
+        <button class="detail-inquire" onclick="openForm()">
+          Begin Private Inquiry
+        </button>
+        <p class="detail-care" id="detail-care">—</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       FORM — BACKDROP + PANEL
+  ================================================================ -->
+  <div id="form-backdrop" onclick="closeForm()"></div>
+
+  <div id="form-panel">
+    <!-- Header -->
+    <div class="panel-header">
+      <span class="panel-logo">Obsidian Maison</span>
+      <button class="panel-close" onclick="closeForm()">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="1" y1="1" x2="11" y2="11"/>
+          <line x1="11" y1="1" x2="1" y2="11"/>
+        </svg>
+        Close
+      </button>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="panel-progress" id="panel-progress">
+      <div class="pdot active" id="pdot-1"></div>
+      <div class="pdot" id="pdot-2"></div>
+      <div class="pdot" id="pdot-3"></div>
+      <div class="pdot" id="pdot-4"></div>
+      <span class="panel-step-label" id="panel-step-label">Step 1 of 4</span>
+    </div>
+
+    <!-- Product reference -->
+    <div class="panel-product-ref">
+      <span class="panel-ref-name" id="panel-ref-name">—</span>
+      <div class="panel-ref-dot"></div>
+      <span class="panel-ref-cat" id="panel-ref-cat">—</span>
+    </div>
+
+    <!-- Steps container -->
+    <div class="panel-steps" id="panel-steps">
+
+      <!-- Step 1: Name -->
+      <div class="panel-step active" id="pstep-1">
+        <div class="step-question">How should our<br>atelier <em>address you?</em></div>
+        <p class="step-hint">Your name appears on all private Maison correspondence.</p>
+        <div class="step-fields">
+          <div class="field-row">
+            <div class="field-wrap">
+              <label class="field-label">First Name</label>
+              <input class="field-input" id="f-firstname" type="text" placeholder="Isabelle" autocomplete="given-name"/>
+              <div class="focus-line"></div>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label">Last Name</label>
+              <input class="field-input" id="f-lastname" type="text" placeholder="Moreau" autocomplete="family-name"/>
+              <div class="focus-line"></div>
+            </div>
+          </div>
+        </div>
+        <button class="step-next-btn" onclick="panelNext(1)">
+          Continue <span class="btn-arrow-line"></span>
+        </button>
+      </div>
+
+      <!-- Step 2: Location -->
+      <div class="panel-step" id="pstep-2">
+        <div class="step-question">Where are you<br><em>writing from?</em></div>
+        <p class="step-hint">This routes your inquiry to the nearest boutique advisor.</p>
+        <div class="step-fields">
+          <div class="field-wrap">
+            <label class="field-label">City &amp; Country</label>
+            <input class="field-input" id="f-location" type="text" placeholder="Paris, France" autocomplete="address-level2"/>
+            <div class="focus-line"></div>
+          </div>
+        </div>
+        <button class="step-next-btn" onclick="panelNext(2)">
+          Continue <span class="btn-arrow-line"></span>
+        </button>
+      </div>
+
+      <!-- Step 3: Contact -->
+      <div class="panel-step" id="pstep-3">
+        <div class="step-question">How may our<br><em>atelier reach you?</em></div>
+        <p class="step-hint">All communications are held in strict confidence.</p>
+        <div class="step-fields">
+          <div class="field-wrap">
+            <label class="field-label">Email Address</label>
+            <input class="field-input" id="f-email" type="email" placeholder="isabelle@domain.com" autocomplete="email"/>
+            <div class="focus-line"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Phone · Optional</label>
+            <input class="field-input" id="f-phone" type="tel" placeholder="+33 6 12 34 56 78" autocomplete="tel"/>
+            <div class="focus-line"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Special Requests</label>
+            <textarea class="field-input" id="f-message" placeholder="An occasion, custom desire, or simply a feeling…"></textarea>
+            <div class="focus-line"></div>
+          </div>
+        </div>
+        <button class="step-next-btn" onclick="panelNext(3)">
+          Review Inquiry <span class="btn-arrow-line"></span>
+        </button>
+      </div>
+
+      <!-- Step 4: Summary -->
+      <div class="panel-step" id="pstep-4">
+        <div class="step-question">Your inquiry<br><em>is prepared.</em></div>
+        <p class="step-hint">Confirm the following before we proceed.</p>
+        <div class="sum-card" id="sum-card"></div>
+        <button class="step-submit-btn" onclick="panelSubmit()">
+          Confirm &amp; Submit Inquiry
+        </button>
+      </div>
+
+      <!-- Success state (absolute over steps) -->
+      <div id="panel-success">
+        <div class="success-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2">
+            <polyline points="4,12 9,17 20,7" stroke="currentColor"/>
+          </svg>
+        </div>
+        <div class="success-title">Thank you,<br><span id="success-name" style="font-style:italic;color:var(--text-sub)">—</span></div>
+        <p class="success-sub">Your inquiry has been received. Our atelier will respond within 24 hours through your preferred channel.</p>
+        <p class="success-note">A private advisor has been notified.</p>
+      </div>
+    </div>
+
+    <!-- Footer disclaimer -->
+    <div class="panel-footer">
+      <p>All inquiries are treated with absolute discretion. Obsidian Maison SAS, 16 Rue de la Paix, Paris 75002.</p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer>
+    <div class="footer-left">
+      © 2025 Obsidian Maison SAS<br>
+      16 Rue de la Paix, Paris 75002<br>
+      By Private Appointment Only
+    </div>
+    <div class="footer-logo">Obsidian Maison</div>
+    <div class="footer-right">
+      <a href="#">Privacy</a>
+      <a href="#">Legal</a>
+      <a href="#">Instagram</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       SCRIPTS
+  ================================================================ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ── Background Entrance ── */
+    gsap.to('#site-bg-container', {
+      opacity: 1, duration: 4, ease: 'power2.out', delay: 0.3
+    });
+    gsap.to('#site-bg-img', {
+      y: '-12%', ease: 'none',
+      scrollTrigger: {
+        trigger: 'body', start: 'top top', end: 'bottom bottom',
+        scrub: 1.5
+      }
+    });
+
+    /* ── Hero Entrance ── */
+    gsap.set(['.hero-kicker', '.hero-title', '.hero-tagline', '.hero-cta'], { y: 28, opacity: 0 });
+    const heroTl = gsap.timeline({ delay: 0.5 });
+    heroTl
+      .to('.hero-kicker',  { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' })
+      .to('.hero-title',   { opacity: 1, y: 0, duration: 1.5, ease: 'power3.out' }, '-=0.85')
+      .to('.hero-tagline', { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, '-=0.9')
+      .to('.hero-cta',     { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=0.7');
+
+    /* ── Scroll Reveals ── */
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 83%', once: true } }
+      );
+    });
+    gsap.utils.toArray('.product-card').forEach((card, i) => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out', delay: i * 0.08,
+          scrollTrigger: { trigger: card, start: 'top 90%', once: true } }
+      );
+    });
+
+    /* ── Nav scroll ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 70);
+    });
+    function scrollToTop() {
+      closeDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================================================================
+       PRODUCT DATA
+    ================================================================ */
+    const BADGE_SVGS = {
+      metal:   `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="0.9"><path d="M6 1L11 4.5V8L6 11L1 8V4.5Z"/></svg>`,
+      stone:   `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="0.9"><path d="M6 1L10 4L8.5 11H3.5L2 4Z"/><line x1="2" y1="4" x2="10" y2="4"/></svg>`,
+      setting: `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="0.9"><circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="6" r="1.5"/></svg>`,
+      cert:    `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="0.9"><path d="M6 1L7.2 4.4H11L8.1 6.6L9.3 10L6 7.8L2.7 10L3.9 6.6L1 4.4H4.8Z"/></svg>`,
+      origin:  `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="0.9"><path d="M6 1C3.8 1 2 2.8 2 5C2 8 6 11 6 11S10 8 10 5C10 2.8 8.2 1 6 1Z"/><circle cx="6" cy="5" r="1.5"/></svg>`,
+    };
+
+    const PRODUCTS = {
+      'nocturne': {
+        name: 'NOCTURNE', subtitle: 'Black Diamond Pavé Ring',
+        category: 'Ring', material: '18k White Gold · 342 Black Diamonds · 4.2ctw',
+        price: 'From € 28,500',
+        description: 'An object of consuming darkness. Three hundred and forty-two hand-selected black diamonds are micro-pavéd across a brushed white gold band, producing a surface that neither reflects nor refracts — it simply absorbs, as the night absorbs all things eventually.',
+        care: 'Presented in a lacquered Maison box with certificate of authenticity. Complimentary resizing within the first year.',
+        badges: [
+          { icon: 'metal',   label: '18k White Gold' },
+          { icon: 'stone',   label: '342 Diamonds' },
+          { icon: 'setting', label: 'Micro-Pavé' },
+          { icon: 'cert',    label: 'Maison Certified' },
+        ],
+        accordion: [
+          { title: 'The Metal', preview: '18k White Gold',
+            rows: [['Metal','18k White Gold'],['Finish','Brushed Matte'],['Band Width','4.2 mm'],['Composition','750/1000 Au']] },
+          { title: 'The Stones', preview: '4.20 ctw',
+            rows: [['Stone Type','Natural Black Diamonds'],['Total Carat','4.20 ctw'],['Stone Count','342'],['Setting','Micro-Pavé']] },
+          { title: 'Provenance & Care', preview: 'Maison Certified',
+            rows: [['Certificate','Maison Authenticity'],['Resizing','First year, complimentary'],['Packaging','Lacquered Maison box']] },
+        ],
+        visualBg: 'radial-gradient(ellipse 90% 70% at 40% 40%, #1a1510 0%, #0a0908 60%, #060605 100%)',
+      },
+      'soleil-noir': {
+        name: 'SOLEIL NOIR', subtitle: 'Fancy Yellow Diamond Pendant',
+        category: 'Pendant', material: '18k Black Gold · 3.1ct Fancy Intense Yellow',
+        price: 'From € 54,000',
+        description: 'The paradox of a sun that cannot illuminate. A 3.1-carat fancy intense yellow diamond — certified rare by the GIA — is suspended in blackened 18k gold, its warmth imprisoned by darkness, yet burning with tremendous inner light.',
+        care: 'Accompanied by GIA certification, an 18k blackened gold chain (42cm), and a custom leather travel case.',
+        badges: [
+          { icon: 'metal',  label: '18k Black Gold' },
+          { icon: 'stone',  label: '3.10 ct' },
+          { icon: 'cert',   label: 'GIA Certified' },
+          { icon: 'origin', label: 'Fancy Intense' },
+        ],
+        accordion: [
+          { title: 'The Metal', preview: '18k Black Gold',
+            rows: [['Metal','18k Black Gold'],['Treatment','PVD Blackening'],['Chain Length','42 cm · Adjustable']] },
+          { title: 'The Stone', preview: '3.10 ct',
+            rows: [['Stone','Fancy Intense Yellow Diamond'],['Carat','3.10 ct'],['Cut','Pear Brilliant'],['Certification','GIA']] },
+          { title: 'Provenance & Care', preview: 'GIA Certified',
+            rows: [['Certificate','GIA (Gemmological Institute)'],['Packaging','Custom leather travel case'],['Chain Included','42cm blackened gold']] },
+        ],
+        visualBg: 'radial-gradient(ellipse 80% 65% at 50% 45%, #1e1a08 0%, #0c0a04 55%, #060604 100%)',
+      },
+      'eternite': {
+        name: 'ÉTERNITÉ', subtitle: 'Full Diamond Tennis Bracelet',
+        category: 'Bracelet', material: 'Platinum 950 · 12.4ctw Round Brilliant Diamonds',
+        price: 'From € 96,000',
+        description: 'Twenty-three round brilliant diamonds, each exceeding half a carat, set in precision-milled platinum with invisible gallery work. From above, the hand appears to wear a band of pure light. From below, the engineering is flawless.',
+        care: 'Diameter made to your exact wrist specification. Setting requires approximately six weeks from commencement of commission.',
+        badges: [
+          { icon: 'metal',   label: 'Platinum 950' },
+          { icon: 'stone',   label: '12.40 ctw' },
+          { icon: 'setting', label: 'Invisible Gallery' },
+          { icon: 'cert',    label: 'E–F Colour' },
+        ],
+        accordion: [
+          { title: 'The Metal', preview: 'Platinum 950',
+            rows: [['Metal','Platinum 950'],['Finish','High Polish'],['Stone Count','23 brilliants'],['Setting','Four-Claw']] },
+          { title: 'The Stones', preview: '12.40 ctw',
+            rows: [['Stone Type','Natural Round Brilliants'],['Total Carat','12.40 ctw'],['Average Colour','E–F'],['Average Clarity','VS1–VS2']] },
+          { title: 'Provenance & Care', preview: 'Custom Fit',
+            rows: [['Certification','Individual per stone'],['Fit','Custom wrist diameter'],['Lead Time','~6 weeks']] },
+        ],
+        visualBg: 'radial-gradient(ellipse 80% 50% at 50% 55%, #131318 0%, #080810 55%, #050507 100%)',
+      },
+      'abyssal': {
+        name: 'ABYSSAL', subtitle: 'Kashmir Sapphire Drop Earrings',
+        category: 'Earrings', material: '18k Yellow Gold · Kashmir Sapphires · Diamond Halos',
+        price: 'From € 42,000',
+        description: 'Sourced from the original Kashmiri deposits of the Zanskar Range — the world\'s most revered sapphire provenance — these paired stones are set within a diamond pavé surround. The blue is not a colour. It is a depth. The ocean at three hundred metres.',
+        care: 'Each earring accompanied by AGL certification confirming Kashmir origin and no heat treatment.',
+        badges: [
+          { icon: 'metal',  label: '18k Yellow Gold' },
+          { icon: 'stone',  label: 'Kashmir Sapphire' },
+          { icon: 'origin', label: 'AGL Certified' },
+          { icon: 'cert',   label: 'No Heat Treatment' },
+        ],
+        accordion: [
+          { title: 'The Metal', preview: '18k Yellow Gold',
+            rows: [['Metal','18k Yellow Gold'],['Halo','Pavé Diamonds · 1.2ctw'],['Drop Length','28 mm']] },
+          { title: 'The Stones', preview: '5.80 ctw',
+            rows: [['Stone','Kashmir Sapphires (pair)'],['Combined Carat','5.80 ctw'],['Origin','Zanskar Range, Kashmir'],['Treatment','None (No Heat)']] },
+          { title: 'Provenance & Care', preview: 'AGL Certified',
+            rows: [['Certificate','AGL (American Gemmological Labs)'],['Origin Confirmed','Kashmir'],['Packaging','Maison velvet roll']] },
+        ],
+        visualBg: 'radial-gradient(ellipse 60% 65% at 48% 45%, #0c1018 0%, #060810 55%, #050507 100%)',
+      },
+      'lumina': {
+        name: 'LUMINA', subtitle: 'D/IF Solitaire Engagement Ring',
+        category: 'Ring', material: 'Platinum 950 · 3.50ct D / Internally Flawless',
+        price: 'From € 148,000',
+        description: 'The definition of perfect. A 3.50-carat diamond graded D — the highest colour designation — and Internally Flawless in clarity. Set in a hand-fabricated six-prong platinum mount of 1.2mm wire, each prong individually formed and mirror-polished. This stone catches light that was not there before.',
+        care: 'Accompanied by GIA and HRD dual certificates. Complimentary annual professional cleaning for the life of the piece.',
+        badges: [
+          { icon: 'metal',  label: 'Platinum 950' },
+          { icon: 'stone',  label: 'D / IF' },
+          { icon: 'cert',   label: 'GIA + HRD' },
+          { icon: 'origin', label: '3.50 ct' },
+        ],
+        accordion: [
+          { title: 'The Metal', preview: 'Platinum 950',
+            rows: [['Metal','Platinum 950'],['Prongs','6 × hand-formed'],['Prong Wire','1.2 mm'],['Finish','Mirror Polish']] },
+          { title: 'The Stone', preview: 'D / Internally Flawless',
+            rows: [['Carat','3.50 ct'],['Colour','D (Exceptional White+)'],['Clarity','Internally Flawless'],['Cut','Round Brilliant']] },
+          { title: 'Certification & Care', preview: 'GIA + HRD',
+            rows: [['Certificates','GIA + HRD (dual)'],['Cleaning','Annual, complimentary'],['Resizing','Complimentary, lifetime']] },
+        ],
+        visualBg: 'radial-gradient(ellipse 70% 65% at 50% 45%, #1a1a16 0%, #0e0e0c 55%, #080807 100%)',
+      },
+    };
+
+    /* ================================================================
+       DETAIL VIEW
+    ================================================================ */
+    let currentProduct = null;
+    let currentStep = 1;
+
+    function renderBadges(badges) {
+      return badges.map(b => `
+        <div class="feat-badge">
+          ${BADGE_SVGS[b.icon] || ''}
+          <span>${b.label}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAccordion(groups) {
+      return groups.map((g, i) => `
+        <div class="acc-item ${i === 0 ? 'open' : ''}" data-acc="${i}">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <div class="acc-trigger-left">
+              <span class="acc-title">${g.title}</span>
+              <span class="acc-preview">${g.preview}</span>
+            </div>
+            <svg class="acc-chevron" viewBox="0 0 12 7" fill="none">
+              <polyline points="1,1 6,6 11,1" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              ${g.rows.map(([k, v]) => `
+                <div class="acc-row">
+                  <span class="acc-key">${k}</span>
+                  <span class="acc-val">${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAcc(btn) {
+      const item = btn.closest('.acc-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function openDetail(id) {
+      const p = PRODUCTS[id];
+      if (!p) return;
+      currentProduct = p;
+
+      document.getElementById('detail-cat').textContent     = p.category;
+      document.getElementById('detail-name').textContent    = p.name;
+      document.getElementById('detail-subtitle').textContent = p.subtitle;
+      document.getElementById('detail-price').textContent   = p.price;
+      document.getElementById('detail-desc').textContent    = p.description;
+      document.getElementById('detail-care').textContent    = p.care;
+      document.getElementById('detail-badges').innerHTML    = renderBadges(p.badges);
+      document.getElementById('detail-accordion').innerHTML = renderAccordion(p.accordion);
+
+      const srcImg = document.querySelector(`[data-product-id="${id}"] .jewel-wrap img`);
+      const destJewel = document.getElementById('detail-jewel');
+      if (srcImg) {
+        destJewel.innerHTML = `<img src="${srcImg.src}" alt="${p.name}">`;
+      }
+
+      document.getElementById('detail-visual-bg').style.background = p.visualBg;
+
+      const el = document.getElementById('detail-view');
+      el.style.display = 'block';
+      el.scrollTo(0, 0);
+      document.body.classList.add('no-scroll');
+
+      gsap.fromTo(el,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, ease: 'power2.out',
+          onComplete: () => {
+            el.classList.add('visible');
+            gsap.fromTo('.detail-text > *',
+              { opacity: 0, y: 22 },
+              { opacity: 1, y: 0, stagger: 0.07, duration: 0.8, ease: 'power3.out' }
+            );
+          }
+        }
+      );
+    }
+
+    function closeDetail() {
+      const el = document.getElementById('detail-view');
+      gsap.to(el, {
+        opacity: 0, duration: 0.35, ease: 'power2.in',
+        onComplete: () => {
+          el.style.display = 'none';
+          el.classList.remove('visible');
+          document.body.classList.remove('no-scroll');
+        }
+      });
+    }
+
+    /* ================================================================
+       FORM PANEL
+    ================================================================ */
+    function openForm() {
+      if (!currentProduct) return;
+      const p = currentProduct;
+
+      document.getElementById('panel-ref-name').textContent = p.name;
+      document.getElementById('panel-ref-cat').textContent  = p.category;
+      currentStep = 1;
+      resetPanelSteps();
+      showPanelStep(1, false);
+
+      const panel    = document.getElementById('form-panel');
+      const backdrop = document.getElementById('form-backdrop');
+      panel.classList.add('visible');
+      backdrop.classList.add('visible');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeForm() {
+      const panel    = document.getElementById('form-panel');
+      const backdrop = document.getElementById('form-backdrop');
+      panel.classList.remove('visible');
+      backdrop.classList.remove('visible');
+      document.body.classList.remove('no-scroll');
+
+      // Reset after transition
+      setTimeout(() => {
+        const success = document.getElementById('panel-success');
+        success.classList.remove('visible');
+        resetPanelSteps();
+        showPanelStep(1, false);
+      }, 700);
+    }
+
+    function resetPanelSteps() {
+      document.querySelectorAll('.panel-step').forEach(s => {
+        s.classList.remove('active', 'exit');
+      });
+    }
+
+    function showPanelStep(n, animate) {
+      currentStep = n;
+
+      // Update dots
+      [1,2,3,4].forEach(i => {
+        const dot = document.getElementById('pdot-' + i);
+        dot.classList.remove('active', 'done');
+        if (i < n) dot.classList.add('done');
+        if (i === n) dot.classList.add('active');
+      });
+      document.getElementById('panel-step-label').textContent = `Step ${n} of 4`;
+
+      const target = document.getElementById('pstep-' + n);
+      if (!target) return;
+
+      if (!animate) {
+        target.classList.add('active');
+        return;
+      }
+      target.style.transform = 'translateX(30px)';
+      target.style.opacity   = '0';
+      target.classList.add('active');
+      gsap.to(target, { x: 0, opacity: 1, duration: 0.55, ease: 'power3.out' });
+
+      const input = target.querySelector('.field-input');
+      if (input) setTimeout(() => input.focus(), 300);
+    }
+
+    function panelNext(from) {
+      if (from === 3) buildSummary();
+      const current = document.getElementById('pstep-' + from);
+      gsap.to(current, {
+        x: -30, opacity: 0, duration: 0.4, ease: 'power2.in',
+        onComplete: () => {
+          current.classList.remove('active');
+          current.style.transform = '';
+          current.style.opacity   = '';
+          showPanelStep(from + 1, true);
+        }
+      });
+    }
+
+    function buildSummary() {
+      const p    = currentProduct;
+      const fn   = document.getElementById('f-firstname').value.trim() || '—';
+      const ln   = document.getElementById('f-lastname').value.trim()  || '—';
+      const loc  = document.getElementById('f-location').value.trim()  || '—';
+      const email= document.getElementById('f-email').value.trim()     || '—';
+      const phone= document.getElementById('f-phone').value.trim()     || 'Not provided';
+      const msg  = document.getElementById('f-message').value.trim()   || 'No special requests.';
+
+      document.getElementById('sum-card').innerHTML = `
+        <div class="sum-product-name">${p.name}</div>
+        <div class="sum-product-sub">${p.subtitle}</div>
+        <div class="sum-divider"></div>
+        <div class="sum-row"><span class="sum-key">Name</span><span class="sum-val">${fn} ${ln}</span></div>
+        <div class="sum-row"><span class="sum-key">Location</span><span class="sum-val">${loc}</span></div>
+        <div class="sum-row"><span class="sum-key">Email</span><span class="sum-val">${email}</span></div>
+        <div class="sum-row"><span class="sum-key">Phone</span><span class="sum-val">${phone}</span></div>
+        <div class="sum-divider"></div>
+        <div class="sum-row" style="align-items:flex-start">
+          <span class="sum-key" style="padding-top:.15rem">Request</span>
+          <span class="sum-val" style="font-family:var(--sans);font-size:.7rem;font-weight:200;color:var(--text-sub);text-align:right;max-width:26ch;line-height:1.75">${msg}</span>
+        </div>
+      `;
+    }
+
+    function panelSubmit() {
+      const fn = document.getElementById('f-firstname').value.trim() || 'Dear Client';
+      document.getElementById('success-name').textContent = fn;
+
+      const step4 = document.getElementById('pstep-4');
+      gsap.to(step4, {
+        opacity: 0, y: -20, duration: 0.45, ease: 'power2.in',
+        onComplete: () => {
+          step4.classList.remove('active');
+          const success = document.getElementById('panel-success');
+          success.classList.add('visible');
+          gsap.fromTo(success,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }
+          );
+        }
+      });
+    }
+
+    /* ================================================================
+       KEYBOARD SHORTCUTS
+    ================================================================ */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('form-panel').classList.contains('visible')) closeForm();
+        else if (document.getElementById('detail-view').classList.contains('visible')) closeDetail();
+      }
+      if (e.key === 'Enter' && document.getElementById('form-panel').classList.contains('visible')) {
+        if (currentStep < 4) panelNext(currentStep);
+        else if (currentStep === 4) panelSubmit();
+      }
+    });
+  </script>
+</body>
+</html>
